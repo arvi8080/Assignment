@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+<h1 class="text-2xl font-bold mb-4">➕ Add New Assignment</h1>
+<form method="POST" class="bg-white p-6 rounded shadow-md w-full max-w-md">
+    <label class="block mb-2">Title:</label>
+    <input type="text" name="title" required class="w-full mb-4 p-2 border rounded">
+
+    <label class="block mb-2">Subject:</label>
+    <input type="text" name="subject" required class="w-full mb-4 p-2 border rounded">
+
+    <label class="block mb-2">Due Date:</label>
+    <input type="date" name="due_date" required class="w-full mb-4 p-2 border rounded">
+
+    <button type="submit" class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">Save Assignment</button>
+</form>
+{% endblock %}

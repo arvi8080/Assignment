@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block content %}
+<h1 class="text-2xl font-bold mb-4">Assignments Dashboard</h1>
+
+<!-- Dashboard Summary -->
+<div class="flex space-x-4 mb-4">
+    <div class="bg-white dark:bg-gray-800 p-4 rounded shadow w-32 text-center">Total: {{ total }}</div>
+    <div class="bg-white dark:bg-gray-800 p-4 rounded shadow w-32 text-center">Pending: {{ pending }}</div>
+    <div class="bg-white dark:bg-gray-800 p-4 rounded shadow w-32 text-center">Completed: {{ completed }}</div>
+</div>
+
+<!-- Search + Sort + Filter -->
+<form method="get" class="flex flex-wrap gap-2 mb-4 items-center">
+    <input type="text" name="search" value="{{ search }}" placeholder="Search title/subject" class="p-2 border rounded w-64">
+    <select name="sort" class="p-2 border rounded">
+        <option value="asc" {% if sort=='asc' %}selected{% endif %}>Due Date ↑</option>
+        <option value="desc" {% if sort=='desc' %}selected{% endif %}>Due Date ↓</option>
+    </select>
+    <select name="status" class="p-2 border rounded">
+        <option value="all" {% if filter_status=='all' %}selected{% endif %}>All Status</option>
+        <option value="Pending" {% if filter_status=='Pending' %}selected{% endif %}>Pending</option>
+        <option value="Completed" {% if filter_status=='Completed' %}selected{% endif %}>Completed</option>
+    </select>
+    <button type="submit" class="bg-blue-500 text-white px-4 py-2 rounded">Filter</button>
+</form>
+
+<!-- Assignments Table -->
+<table class="min-w-full border border-gray-300">
+  <thead class="bg-gray-200 dark:bg-gray-700">
+    <tr>
+      <th class="p-2 border">ID</th>
+      <th class="p-2 border">Title</th>
+      <th class="p-2 border">Subject</th>
+      <th class="p-2 border">Due Date</th>
+      <th class="p-2 border">Status</th>
+      <th class="p-2 border">Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for a in assignments %}
+    <tr class="text-center">
+      <td class="p-2 border">{{ a[0] }}</td>
+      <td class="p-2 border">{{ a[1] }}</td>
+      <td class="p-2 border">{{ a[2] }}</td>
+      <td class="p-2 border">{{ a[3] }}</td>
+      <td class="p-2 border">{{ a[4] }}</td>
+      <td class="p-2 border space-x-2">
+        {% if a[4] != 'Completed' %}
+        <a href="{{ url_for('complete_assignment', assignment_id=a[0]) }}" class="text-green-600 font-bold">✔</a>
+        {% endif %}
+        <a href="{{ url_for('edit_assignment', assignment_id=a[0]) }}" class="text-yellow-600 font-bold">✏</a>
+        <a href="{{ url_for('delete_assignment', assignment_id=a[0]) }}" class="text-red-600 font-bold">🗑</a>
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+<a href="{{ url_for('add_assignment') }}" class="mt-4 inline-block bg-blue-500 text-white px-4 py-2 rounded">➕ Add Assignment</a>
+{% endblock %}
